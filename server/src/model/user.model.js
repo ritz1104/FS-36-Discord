@@ -1,5 +1,5 @@
 import mongoose from 'mongoose'
-
+import bcrypt from 'bcrypt'
 const userSchema = new mongoose.Schema({
     name:{
         type:String,
@@ -29,6 +29,13 @@ const userSchema = new mongoose.Schema({
         default:""
     }
 },{timestamps:true})
+
+
+userSchema.pre("save",function(){
+ if(!this.isModified("password")) return
+
+ this.password = bcrypt.hashSync(this.password,10)
+})
 
 const userModel = mongoose.model("users",userSchema)
 
