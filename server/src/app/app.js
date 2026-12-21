@@ -2,7 +2,9 @@ import express from 'express'
 import morgan from 'morgan'
 import helmet from 'helmet'
 import authRoutes from '../routes/auth.routes.js'
+import userRoutes from '../routes/user.routes.js'
 import cookieParser from 'cookie-parser'
+import { errorMiddleware } from '../middleware/error.middleware.js'
 const app = express()
 
 app.use(express.json())
@@ -21,5 +23,8 @@ app.get('/api/health',(req,res)=>{
 })
 
 app.use("/api/auth",authRoutes)
+app.use("/api/users",userRoutes)
  
+app.use(errorMiddleware)
+
 export default app

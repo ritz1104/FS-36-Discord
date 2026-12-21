@@ -27,6 +27,11 @@ const userSchema = new mongoose.Schema({
     avtar:{
         type:String,
         default:""
+    },
+    refreshTokenVersion:{
+        type:Number,
+        default:0,
+        select:false
     }
 },{timestamps:true})
 
@@ -36,6 +41,10 @@ userSchema.pre("save",function(){
 
  this.password = bcrypt.hashSync(this.password,10)
 })
+
+userSchema.methods.comparePassword = function(password) {
+    return bcrypt.compare(password, this.password);
+};
 
 const userModel = mongoose.model("users",userSchema)
 
