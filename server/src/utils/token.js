@@ -1,12 +1,12 @@
 import jwt from "jsonwebtoken";
 
-export const generateToken = (id, time, type, tokenVersion) => {
-    const payload = { id, type };
-    if (type === "refresh") {
-        payload.tokenVersion = tokenVersion;
-    }
+const signToken = (payload, expiresIn) =>
+    jwt.sign(payload, process.env.JWT_SECRET, { expiresIn });
 
-    return jwt.sign(payload, process.env.JWT_SECRET, { expiresIn: time });
-};
+export const generateAccessToken = (id) =>
+    signToken({ id, type: "access" }, "15min");
+
+export const generateRefreshToken = (id, version) =>
+    signToken({ id, type: "refresh", tokenVersion: version }, "2d");
 
 export const verifyToken = (token) => jwt.verify(token, process.env.JWT_SECRET);

@@ -11,25 +11,29 @@ export const findUserByEmail = async (email)=>{
 }
 
 export const findUserByEmailWithPassword = async (email) => {
-    return userModel.findOne({ email }).select("+password +refreshTokenVersion");
+    return userModel.findOne({ email }).select("+password");
 };
 
 export const findUserById = async (id) => {
     return userModel.findById(id);
 };
 
-export const advanceRefreshTokenVersion = async (id, currentVersion) => {
-    return userModel.findOneAndUpdate(
-        { _id: id, refreshTokenVersion: currentVersion },
-        { $inc: { refreshTokenVersion: 1 } },
-        { new: true }
-    ).select("+refreshTokenVersion");
-};
-
-export const invalidateRefreshTokens = async (id) => {
+export const updateRefreshTokenVersion = async (id) => {
     return userModel.findByIdAndUpdate(
         id,
         { $inc: { refreshTokenVersion: 1 } },
         { new: true }
-    ).select("+refreshTokenVersion");
+    );
+};
+
+export const updateUserById = async (id, data) => {
+    return userModel.findByIdAndUpdate(id, data, {
+        new: true,
+        runValidators: true
+    });
+};
+
+export const findUsersByName = async (namePattern) => {
+    return userModel.find({ name: { $regex: namePattern, $options: "i" } })
+        .select("name avtar");
 };

@@ -13,8 +13,8 @@ const router = express.Router();
 
 router.post("/register", uploadAvatarFile, register);
 router.post("/login", login);
-router.get("/getme", isLoggedIn, getMe);
+router.get("/me", isLoggedIn, getMe);
 router.post("/logout", isLoggedIn, logout);
-router.post("/refresh-token", refreshToken);
+router.post("/refresh", refreshToken);
 
 export default router;

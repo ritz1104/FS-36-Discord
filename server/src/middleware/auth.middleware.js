@@ -3,14 +3,9 @@ import { getUserById } from "../service/auth.service.js";
 import { verifyToken } from "../utils/token.js";
 
 export const isLoggedIn = async (req, res, next) => {
-    const authorization = req.get("authorization");
-    const bearerToken = authorization && authorization.startsWith("Bearer ")
-        ? authorization.slice(7)
-        : undefined;
-    const token = req.cookies.accessToken || bearerToken;
-
+    const token = req.cookies?.accessToken;
     if (!token) {
-        throw new ApiError(401, "Authentication is required");
+        throw new ApiError(401, "Access token is required");
     }
 
     let payload;
